@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Rank by AIHOT score",
+    "description": "Adds a top \"Rank by AIHOT score\" group to the model picker, listing every configured model from TokenBank, Aliyun, WorkBuddy and others from highest to lowest AIHOT score, with score and rank shown next to each name."
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12343B"/>
+      <stop offset="1" stop-color="#0A1B22"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="barTop" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="34" height="34" rx="9" fill="url(#tile)" stroke="#1F4E57" stroke-width="1.2"/>
+  <rect x="8" y="22" width="5" height="8" rx="1.6" fill="url(#bar)"/>
+  <rect x="15.5" y="17" width="5" height="13" rx="1.6" fill="url(#bar)"/>
+  <rect x="23" y="11" width="5" height="19" rx="1.6" fill="url(#bar)"/>
+  <path d="M25.5 5.4l1.25 2.54 2.8.41-2.03 1.97.48 2.79-2.5-1.32-2.5 1.32.48-2.79-2.03-1.97 2.8-.41L25.5 5.4z" fill="url(#barTop)"/>
+  <path d="M8.5 15.5l3-3M15.8 11.6l2.2-2.1" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M8.5 16.2v-3.4M9.7 16.2h-3.4" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

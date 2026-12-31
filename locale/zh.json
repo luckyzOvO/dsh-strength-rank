@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "按实力排序 · AIHOT",
+    "description": "在模型选择器最上方加入“按实力排序 · AIHOT”分组：把 TokenBank、阿里云、WorkBuddy 等所有已配置模型按 AIHOT 实力评分从高到低排列，并在模型名旁显示评分与名次。"
+  }
+}

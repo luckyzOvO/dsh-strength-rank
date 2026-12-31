@@ -1,0 +1,4 @@
+- insert:
+    - id: aihot-strength-rank
+      name: '@local/dsh-aihot-strength-rank'
+      config: {}

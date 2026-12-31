@@ -1,0 +1,52 @@
+{
+  "name": "@local/dsh-aihot-strength-rank",
+  "version": "0.1.0",
+  "description": "按 AIHOT 模型实力榜单排序并聚合全部可选模型的 DSH 插件",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "luckyzOvO",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luckyzOvO/dsh-aihot-strength-rank.git"
+  },
+  "homepage": "https://github.com/luckyzOvO/dsh-aihot-strength-rank#readme",
+  "bugs": {
+    "url": "https://github.com/luckyzOvO/dsh-aihot-strength-rank/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "aihot",
+    "leaderboard",
+    "model-picker",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node --check index.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "leaderboard.json",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
