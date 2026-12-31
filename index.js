@@ -1,7 +1,7 @@
 /**
- * AIHOT strength-ranked model selector (host-only DSH bundle).
+ * Strength-ranked model selector (host-only DSH bundle).
  *
- * Registers a virtual LLM provider named "按实力排序 · AIHOT" that lists every
+ * Registers a virtual LLM provider named "按实力排序" that lists every
  * model from every other provider, sorted by its AIHOT leaderboard score, and
  * forwards each call to the real provider adapter without a second
  * "llm/stream" waterfall pass.
@@ -13,9 +13,10 @@ import { fileURLToPath } from 'node:url'
 export const inject = ['llm']
 
 const PROVIDER = 'aihot-strength-rank'
-const PROVIDER_NAME = '按实力排序 · AIHOT'
+const PROVIDER_NAME = '按实力排序'
 const MODEL_SEPARATOR = '::'
 const LEADERBOARD_URL = 'https://aihot.news/leaderboard.md'
+const SOURCE_PAGE = 'https://aihot.news/leaderboard'
 const LEADERBOARD_FILE = join(dirname(fileURLToPath(import.meta.url)), 'leaderboard.json')
 const REFRESH_AFTER_MS = 6 * 60 * 60 * 1000
 const RETRY_AFTER_MS = 60 * 60 * 1000
@@ -180,6 +181,7 @@ function modelDescription(providerInfo, model, entry, leaderboard) {
   } else {
     parts.push('AIHOT 榜单未收录，不做评分推断')
   }
+  parts.push('数据来源 AIHOT 模型榜（' + SOURCE_PAGE + '）')
   parts.push('来源 ' + providerName + '（' + providerId + '）')
   parts.push('原模型 ' + (model && model.id ? model.id : '未知'))
   parts.push('榜单更新 ' + (leaderboard && leaderboard.updated ? leaderboard.updated : '未知'))
