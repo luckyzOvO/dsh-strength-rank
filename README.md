@@ -36,13 +36,13 @@ Hy4.1 flash · 未收录                [WorkBuddy · 限时免费]
 1. 克隆仓库：
 
    ```bash
-   git clone https://github.com/luckyzOvO/dsh-aihot-strength-rank.git
+   git clone https://github.com/luckyzOvO/dsh-strength-rank.git
    ```
 
-2. 在 DSH 的插件管理中选择从本地目录安装 bundle，指向克隆后的 `dsh-aihot-strength-rank` 目录（其中包含 `package.json` 与 `cordis.patch.yml`）。
+2. 在 DSH 的插件管理中选择从本地目录安装 bundle，指向克隆后的 `dsh-strength-rank` 目录（其中包含 `package.json` 与 `cordis.patch.yml`）。
 3. 安装后确认插件状态为 `enabled: true`、`fiberPhase: active`；重新打开模型选择菜单即可看到新分组。
 
-包名保留为 `@local/dsh-aihot-strength-rank`，用于本地 bundle 的命名约定，不需要发布到 npm。
+包名保留为 `@local/dsh-strength-rank`，用于本地 bundle 的命名约定，不需要发布到 npm。
 
 ## 用法
 
@@ -108,4 +108,4 @@ test/              Node.js 内置测试运行器的单元测试
 
 ## 卸载
 
-在 DSH 的插件管理器中移除本 bundle，或在 profile 中停用 `aihot-strength-rank` 后重启即可；原始 provider 分组不受影响。
+在 DSH 的插件管理器中移除本 bundle，或在 profile 中停用 `strength-rank` 后重启即可；原始 provider 分组不受影响。

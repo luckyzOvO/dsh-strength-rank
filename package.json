@@ -1,23 +1,22 @@
 {
-  "name": "@local/dsh-aihot-strength-rank",
+  "name": "@local/dsh-strength-rank",
   "version": "0.1.0",
-  "description": "按 AIHOT 模型实力榜单排序并聚合全部可选模型的 DSH 插件",
+  "description": "按第三方评测榜单评分排序并聚合 DSH 可选模型的插件",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "luckyzOvO",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/luckyzOvO/dsh-aihot-strength-rank.git"
+    "url": "git+https://github.com/luckyzOvO/dsh-strength-rank.git"
   },
-  "homepage": "https://github.com/luckyzOvO/dsh-aihot-strength-rank#readme",
+  "homepage": "https://github.com/luckyzOvO/dsh-strength-rank#readme",
   "bugs": {
-    "url": "https://github.com/luckyzOvO/dsh-aihot-strength-rank/issues"
+    "url": "https://github.com/luckyzOvO/dsh-strength-rank/issues"
   },
   "keywords": [
     "dsh",
     "dsh-plugin",
-    "aihot",
     "leaderboard",
     "model-picker",
     "llm"

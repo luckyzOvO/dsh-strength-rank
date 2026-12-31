@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 
 export const inject = ['llm']
 
-const PROVIDER = 'aihot-strength-rank'
+const PROVIDER = 'strength-rank'
 const PROVIDER_NAME = '按实力排序'
 const MODEL_SEPARATOR = '::'
 const LEADERBOARD_URL = 'https://aihot.news/leaderboard.md'
@@ -312,10 +312,10 @@ function createAdapter(ctx, getLeaderboard) {
       return buildCatalog(llm, getLeaderboard())
     },
     async resolveModel(provider, model, signal) {
-      if (provider !== PROVIDER) throw new Error('aihot-strength-rank: unknown provider ' + provider)
+      if (provider !== PROVIDER) throw new Error('strength-rank: unknown provider ' + provider)
       const target = parseModelId(model)
-      if (!target) throw new Error('aihot-strength-rank: invalid model id ' + model)
-      if (target.providerId === PROVIDER) throw new Error('aihot-strength-rank: nested routing is not supported')
+      if (!target) throw new Error('strength-rank: invalid model id ' + model)
+      if (target.providerId === PROVIDER) throw new Error('strength-rank: nested routing is not supported')
       const inner = await llm.resolveModelInfo(target.providerId, target.modelId, signal)
       const leaderboard = getLeaderboard()
       const entry = findEntry(leaderboard, inner)
@@ -335,23 +335,23 @@ function createAdapter(ctx, getLeaderboard) {
       }
     },
     async prepareCall(provider, model, signal) {
-      if (provider !== PROVIDER) throw new Error('aihot-strength-rank: unknown provider ' + provider)
+      if (provider !== PROVIDER) throw new Error('strength-rank: unknown provider ' + provider)
       const target = parseModelId(model)
-      if (!target) throw new Error('aihot-strength-rank: invalid model id ' + model)
-      if (target.providerId === PROVIDER) throw new Error('aihot-strength-rank: nested routing is not supported')
+      if (!target) throw new Error('strength-rank: invalid model id ' + model)
+      if (target.providerId === PROVIDER) throw new Error('strength-rank: nested routing is not supported')
       if (signal && typeof signal.throwIfAborted === 'function') signal.throwIfAborted()
       const registry = llm.adapters
       if (!registry || typeof registry.get !== 'function') {
-        throw new Error('aihot-strength-rank: the host LLM adapter registry is unavailable')
+        throw new Error('strength-rank: the host LLM adapter registry is unavailable')
       }
       const registration = registry.get(target.providerId)
       if (!registration || !registration.adapter || typeof registration.adapter.prepareCall !== 'function') {
-        throw new Error('aihot-strength-rank: underlying provider "' + target.providerId + '" is not available')
+        throw new Error('strength-rank: underlying provider "' + target.providerId + '" is not available')
       }
       const innerAdapter = registration.adapter
       const innerCall = await innerAdapter.prepareCall(target.providerId, target.modelId, signal)
       if (!innerCall || typeof innerCall.stream !== 'function') {
-        throw new Error('aihot-strength-rank: underlying provider "' + target.providerId + '" returned an invalid prepared call')
+        throw new Error('strength-rank: underlying provider "' + target.providerId + '" returned an invalid prepared call')
       }
       const rawModel = innerCall.model && typeof innerCall.model === 'object'
         ? innerCall.model
@@ -382,9 +382,9 @@ function createAdapter(ctx, getLeaderboard) {
       return llm.imageRequestPricing(target.providerId, target.modelId)
     },
     imageRequestTarget(provider, model, image) {
-      if (provider !== PROVIDER) throw new Error('aihot-strength-rank: unknown provider ' + provider)
+      if (provider !== PROVIDER) throw new Error('strength-rank: unknown provider ' + provider)
       const target = parseModelId(model)
-      if (!target) throw new Error('aihot-strength-rank: invalid model id ' + model)
+      if (!target) throw new Error('strength-rank: invalid model id ' + model)
       return llm.imageRequestTarget(target.providerId, target.modelId, image)
     },
   }
@@ -393,7 +393,7 @@ function createAdapter(ctx, getLeaderboard) {
 export function apply(ctx, config = {}) {
   const llm = ctx.llm
   if (!llm || typeof llm.registerAdapter !== 'function') {
-    throw new Error('aihot-strength-rank: the llm service is unavailable')
+    throw new Error('strength-rank: the llm service is unavailable')
   }
   let leaderboard = loadBundledLeaderboard()
   let refreshing = false
@@ -434,15 +434,15 @@ export function apply(ctx, config = {}) {
       }
       leaderboard = parsed
       nextRefreshAt = Date.now() + REFRESH_AFTER_MS
-      debug('aihot-strength-rank: refreshed leaderboard, ' + parsed.rows.length + ' entries, updated ' + parsed.updated)
+      debug('strength-rank: refreshed leaderboard, ' + parsed.rows.length + ' entries, updated ' + parsed.updated)
       try {
         ctx.emit('llm/models-updated', PROVIDER)
       } catch (error) {
-        warn('aihot-strength-rank: failed to publish model update', error)
+        warn('strength-rank: failed to publish model update', error)
       }
     } catch (error) {
       nextRefreshAt = Date.now() + RETRY_AFTER_MS
-      debug('aihot-strength-rank: leaderboard refresh failed; keeping current snapshot', error)
+      debug('strength-rank: leaderboard refresh failed; keeping current snapshot', error)
     } finally {
       refreshing = false
     }
@@ -496,7 +496,7 @@ export function apply(ctx, config = {}) {
       }
     })
   } catch (error) {
-    warn('aihot-strength-rank: could not watch adapter updates', error)
+    warn('strength-rank: could not watch adapter updates', error)
   }
 
   try {
@@ -512,7 +512,7 @@ export function apply(ctx, config = {}) {
       }
     })
   } catch (error) {
-    warn('aihot-strength-rank: could not schedule leaderboard refresh', error)
+    warn('strength-rank: could not schedule leaderboard refresh', error)
   }
 
 }

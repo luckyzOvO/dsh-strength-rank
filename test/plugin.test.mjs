@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { apply } from '../index.js'
 
-const PROVIDER = 'aihot-strength-rank'
+const PROVIDER = 'strength-rank'
 const ORIGINAL_FETCH = globalThis.fetch
 
 // Deterministic 12-row leaderboard fixture (parser requires at least 10 rows).
